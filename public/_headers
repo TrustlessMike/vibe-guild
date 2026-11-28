@@ -10,7 +10,10 @@
 #
 # `frame-ancestors 'none'` is the mirror of frame-src — the Guild itself is never
 # to be embedded in someone else's page.
+# `script-src-attr 'none'` blocks inline event handlers (onerror=, onload=, etc.)
+# at the HTTP header layer, complementing Astro's build-time Markdown HTML
+# sanitization and per-page hashed script-src CSP.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-  Content-Security-Policy: frame-src https: https://vibe-guild-apps.moneytalkwithmalik.workers.dev; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: script-src-attr 'none'; frame-src https: https://vibe-guild-apps.moneytalkwithmalik.workers.dev; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
